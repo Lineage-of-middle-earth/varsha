@@ -72,12 +72,11 @@ function capabilities() {
     ['texture', 'Texture', 'Hammered silver disc earrings', 'Hammer marks break up reflections across a silver surface.'],
     ['tube', 'Tube', 'A pair of rounded tubular hoops', 'Hollow tubing gives a hoop a bold profile with less weight.'],
     ['vermeil', 'Vermeil jewellery', 'A gold-coloured pendant on a fine chain', 'Gold over sterling silver brings warmth to a pendant or chain.'],
-    ['gold-silver', 'Gold & silver', 'Interlocking gold- and silver-coloured bands', 'Contrasting metals define the two bands of a mixed-metal design.'],
-    ['brass', 'Brass jewellery', 'A wide open brass cuff', 'A brushed surface brings out the warm colour of a brass cuff.']
+    ['gold-silver', 'Gold & silver', 'Interlocking gold- and silver-coloured bands', 'Contrasting metals define the two bands of a mixed-metal design.']
   ];
   return `<section class="capabilities" id="capabilities" aria-labelledby="cap-title">
     <div class="wrap section">
-      <div class="cap-heading"><h2 id="cap-title">Capabilities</h2><p>Explore eight ways to shape and finish a piece. Use these examples to brief us on your next collection.</p></div>
+      <div class="cap-heading"><h2 id="cap-title">Capabilities</h2><p>Explore seven ways to shape and finish a piece. Use these examples to brief us on your next collection.</p></div>
       <ol class="cap-track" id="cap-track" tabindex="0" aria-label="Jewellery capabilities">
         ${cards.map(([slug, title, alt, copy], index) => `<li><img src="/assets/cap-${slug}.webp" alt="${esc(alt)}" loading="lazy" width="440" height="440"><div class="cap-caption"><small>${String(index + 1).padStart(2, '0')}</small><h3>${esc(title)}</h3><p>${esc(copy)}</p></div></li>`).join('')}
       </ol>
