@@ -19,7 +19,7 @@ function showSlide(nextIndex) {
   current = (nextIndex + slides.length) % slides.length;
   slides.forEach((slide, index) => { slide.hidden = index !== current; });
   const output = document.querySelector('.pager output');
-  if (output) output.textContent = String(current + 1).padStart(2, '0') + ' / 03';
+  if (output) output.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
 }
 document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
   showSlide(current + Number(button.dataset.step));

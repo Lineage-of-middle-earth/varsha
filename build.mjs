@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { contact as c, images, slides, collections, gemstones, steps, legalNav, legalPolicies } from './catalogue.mjs';
 
-const nav = [['Collections', 'collections'], ['Gemstones', 'gemstones'], ['Manufacturing', 'manufacturing'], ['About', 'about'], ['Contact', 'contact']];
+const nav = [['Collections', 'collections'], ['Manufacturing', 'manufacturing'], ['About', 'about'], ['Contact', 'contact']];
 const routes = Object.fromEntries([...nav, ...legalNav].map(([label, key]) => [key, label]));
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 // Google Material Icons, Apache 2.0: https://github.com/google/material-design-icons
@@ -43,15 +43,14 @@ function footer(showCta = true) {
 }
 function hero() {
   const lead = slides[0];
-  return `<section class="hero" aria-label="Featured sourcing options"><div class="wrap hero-frame hero-grid"><div class="hero-copy"><div class="eyebrow">${lead.label}</div><h1>${lead.title}<br><em>${lead.italic}</em></h1><p>${lead.copy}</p><div class="actions">${link(...lead.primary, 'button')}${link(...lead.secondary)}</div></div><div class="hero-carousel" aria-label="Showcased products">${slides.map((s, i) => `<figure class="hero-image hero-slide" ${i ? 'hidden' : ''}>${photo(s.image, i === 0)}<figcaption><span>${s.caption}</span><small>${s.detail}</small></figcaption></figure>`).join('')}<div class="pager" aria-label="Featured slides"><button data-step="-1" aria-label="Previous feature">${icon('chevron_left')}</button><output aria-live="polite">01 / 03</output><button data-step="1" aria-label="Next feature">${icon('chevron_right')}</button></div></div></div></section>`;
+  return `<section class="hero" aria-label="Featured sourcing options"><div class="wrap hero-frame hero-grid"><div class="hero-copy"><div class="eyebrow">${lead.label}</div><h1>${lead.title}<br><em>${lead.italic}</em></h1><p>${lead.copy}</p><div class="actions">${link(...lead.primary, 'button')}${link(...lead.secondary)}</div></div><div class="hero-carousel" aria-label="Showcased products">${slides.map((s, i) => `<figure class="hero-image hero-slide" ${i ? 'hidden' : ''}>${photo(s.image, i === 0)}<figcaption><span>${s.caption}</span><small>${s.detail}</small></figcaption></figure>`).join('')}<div class="pager" aria-label="Featured slides"><button data-step="-1" aria-label="Previous feature">${icon('chevron_left')}</button><output aria-live="polite">01 / ${String(slides.length).padStart(2, '0')}</output><button data-step="1" aria-label="Next feature">${icon('chevron_right')}</button></div></div></div></section>`;
 }
 const features = [
   ['silver', 'Silver jewellery', 'Rings, earrings, pendants, cuffs and sets in 925 sterling silver.', 'View collections', '/collections'],
-  ['stones', 'Loose gemstones', 'Precious and semi-precious stones, calibrated and matched.', 'View gemstones', '/gemstones'],
   ['craft', 'Made for your brand', 'Bring a sketch or pick a design. We make it in our workshop.', 'Start a brief', '/manufacturing']
 ];
 function sourcing() {
-  return `<section class="wrap section"><div class="section-head"><div><h2>Silver, stone <em>&amp; made to order.</em></h2><p class="section-sub">Three ways to source from our Jaipur workshop: ready collections, loose stones, or a line made for your brand.</p></div>${link('Request a catalogue', request('Catalogue request'), 'button')}</div><div class="feature-grid">${features.map(([key, title, desc, cta, url]) => `<a class="feature" href="${url}"><div class="feature-img">${photo(key, true)}</div><div class="feature-label"><div><h3>${title}</h3><p>${desc}</p><span class="feature-cta">${cta}</span></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
+  return `<section class="wrap section"><div class="section-head"><div><h2>Silver, stone <em>&amp; made to order.</em></h2><p class="section-sub">Two ways to source from our Jaipur workshop: ready collections, or a line made for your brand.</p></div>${link('Request a catalogue', request('Catalogue request'), 'button')}</div><div class="feature-grid">${features.map(([key, title, desc, cta, url]) => `<a class="feature" href="${url}"><div class="feature-img">${photo(key, true)}</div><div class="feature-label"><div><h3>${title}</h3><p>${desc}</p><span class="feature-cta">${cta}</span></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
 }
 function materials() {
   return `<div class="material-strip"><div class="wrap">${['925 sterling silver', 'Calibrated gemstones', 'Domestic & export supply'].map((t, i) => `<span>${icon(['diamond', 'diamond', 'language'][i])}${t}</span>`).join('')}</div></div>`;
@@ -59,7 +58,7 @@ function materials() {
 function subHero(label, title, italic, copy, img) {
   return `<section class="subhero"><div class="wrap subgrid"><div>${label ? `<div class="eyebrow">${label}</div>` : ''}<h1>${title} <em>${italic}</em></h1><p>${copy}</p></div><figure>${photo(img, true)}</figure></div></section>`;
 }
-const types = ['Catalogue request', '925 silver jewellery', 'Precious stones', 'Semi-precious stones', 'Gemstone parcel', 'Custom manufacturing', 'Sample request'];
+const types = ['Catalogue request', '925 silver jewellery', 'Custom manufacturing', 'Sample request'];
 function enquiry(accent = false) {
   return `<section class="inquiry" id="enquiry"><div class="wrap inquiry-grid"><div><h2>Tell us what<br>you’re <em>sourcing.</em></h2><p>Share your brief for a catalogue, sample or quotation.</p><div class="contact-list">${email}${phone}<a href="${c.whatsapp}">Chat on WhatsApp ${arrow}</a></div><address>${c.address}</address><small>GSTIN · ${c.gst}</small></div>
   <form id="trade-form"><div class="fields"><label>Your name<input name="name" autocomplete="name" required></label><label>Company or brand<input name="company" autocomplete="organization" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Phone / WhatsApp<input type="tel" name="phone" autocomplete="tel"></label><label>City & country<input name="location" placeholder="e.g. Jaipur, India"></label><label>Enquiry type<select name="type">${types.map(t => `<option>${t}</option>`).join('')}</select></label><label class="wide">Estimated quantity<input name="volume" placeholder="e.g. 50 pieces per design"></label><label class="wide">Your brief<textarea name="brief" rows="3" placeholder="Product, stone, size, finish or target date"></textarea></label></div><p class="form-note">Open a draft, review the details and send it from your chosen app.</p><div class="actions"><button class="button" type="submit" value="email">Draft email ${right}</button><button class="text-link" type="submit" value="whatsapp">Use WhatsApp ${arrow}</button></div><p role="status" id="draft-status"></p></form></div></section>`;
@@ -92,10 +91,10 @@ const homeCollectionPhotos = {
   Sets: ['silver-collection.jpg', 'Ring, earrings, pendant and cuff arranged together']
 };
 function homeCollections() {
-  return `<section class="wrap section" id="collections-preview"><div class="section-head"><div><h2>Our <em>collections.</em></h2><p class="section-sub">Six 925 sterling silver categories, plus loose precious and semi-precious stones.</p></div>${link('View all collections', '/collections', 'button')}</div><div class="coll-grid">${collections.map(([key, sub]) => {
+  return `<section class="wrap section" id="collections-preview"><div class="section-head"><div><h2>Our <em>collections.</em></h2><p class="section-sub">Six 925 sterling silver categories to build your next line from.</p></div>${link('View all collections', '/collections', 'button')}</div><div class="coll-grid">${collections.map(([key, sub]) => {
     const [filename, alt, cls = ''] = homeCollectionPhotos[key];
     return `<a class="coll-card" href="/collections"><div class="coll-img"><img class="${cls}" src="/assets/${filename}" alt="${alt}" loading="lazy" decoding="async"></div><div class="coll-info"><div><h3>${key}</h3><p>${sub}</p></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`;
-  }).join('')}</div><div class="coll-grid coll-grid-stones">${[['Precious stones', 'Precious', 'zoom-precious'], ['Semi-precious stones', 'Semi-precious', 'zoom-semi']].map(([title, key, cls]) => `<a class="coll-card" href="/gemstones"><div class="coll-img"><img class="${cls}" src="/assets/gemstones-showcase.jpg" alt="${key} loose gemstones on a slate tray" loading="lazy" decoding="async"></div><div class="coll-info"><div><h3>${title}</h3><p>${gemstones[key].slice(0, 4).join(', ')} and more</p></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
+  }).join('')}</div></section>`;
 }
 function home() {
   return hero() + materials() + capabilities() + homeCollections() + sourcing() + enquiry(true);
@@ -113,9 +112,6 @@ function collectionPage() {
     const [filename, alt] = collectionPhotos[key];
     return `<article data-category="${key}"><div class="cat-head"><div class="product-photo"><img src="/assets/${filename}" alt="${alt}" loading="lazy" decoding="async"></div><div><small>925 sterling silver</small><h3>${key}</h3></div></div><strong>${sub}</strong><p>${desc}</p>${link('Enquire about ' + key.toLowerCase(), request('925 silver jewellery', key))}</article>`;
   }).join('')}</div></section>`;
-}
-function stonePage() {
-  return subHero('Gemstone sourcing', 'The stone', 'directory.', 'Explore loose stones for matched pairs, calibrated settings and wholesale parcels.', 'stones') + `<section class="wrap section"><h2>Browse by <em>stone.</em></h2><div class="filters" aria-label="Stone families">${Object.keys(gemstones).map((key, i) => `<button data-filter="${key}" aria-pressed="${!i}">${key}</button>`).join('')}</div>${Object.entries(gemstones).map(([key, items], i) => `<div class="stone-list" data-category="${key}" ${i ? 'hidden' : ''}>${items.map(s => link(s, request(key + ' stones', s), 'stone')).join('')}</div>`).join('')}<div class="guide"><h3>Specify your parcel</h3><p>Include the shape, cut, size in millimetres, colour range and quantity. Request faceted stones, cabochons, rose cuts or drilled beads, and specify matched pairs or calibrated lots.</p></div></section>`;
 }
 function manufacturing() {
   const finishes = [
@@ -156,8 +152,8 @@ const legalDescriptions = Object.fromEntries([
   ['policies', 'Corporate policies, RJC alignment, AML/CFT, Human Rights, Grievance Mechanism, Supply Chain Policy and Certifications for Varsha Impex, Jaipur.'],
   ...Object.entries(legalPolicies).map(([slug, p]) => [slug, p.lead])
 ]);
-const pages = { home, collections: collectionPage, gemstones: stonePage, manufacturing, about, contact: enquiry, policies: policiesPage, ...legalRenderers };
-const descriptions = { home: slides[0].copy, collections: 'Wholesale 925 silver rings, earrings, necklaces, bracelets and sets.', gemstones: 'Browse precious and semi-precious stones for calibrated lots and matched pairs.', manufacturing: 'Custom OEM and ODM sterling silver jewellery manufacturing in Jaipur.', about: 'Meet the Jaipur wholesale jewellery and gemstone supplier.', contact: 'Request a wholesale catalogue, sample or custom manufacturing quote.', ...legalDescriptions };
+const pages = { home, collections: collectionPage, manufacturing, about, contact: enquiry, policies: policiesPage, ...legalRenderers };
+const descriptions = { home: slides[0].copy, collections: 'Wholesale 925 silver rings, earrings, necklaces, bracelets and sets.', manufacturing: 'Custom OEM and ODM sterling silver jewellery manufacturing in Jaipur.', about: 'Meet the Jaipur wholesale jewellery and gemstone supplier.', contact: 'Request a wholesale catalogue, sample or custom manufacturing quote.', ...legalDescriptions };
 const schema = { '@context': 'https://schema.org', '@type': 'Organization', name: c.name, email: c.email, telephone: c.phone, taxID: c.gst, address: { '@type': 'PostalAddress', streetAddress: '158, Vivek Vihar, Opp. Dainik Bhaskar', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', postalCode: '302015', addressCountry: 'IN' } };
 for (const [page, render] of Object.entries(pages)) {
   const prefix = page === 'home' ? './' : '../';

@@ -11,7 +11,6 @@ export const images = {
 };
 export const slides = [
   { label: 'Handcrafted in Jaipur, India', title: '925 silver jewellery,', italic: 'built for your brand.', copy: 'Source ready-to-ship or custom-manufactured sterling silver jewellery set with natural gemstones for retail and export.', image: 'hero', caption: 'Gemstone rings & pendants', detail: '925 sterling silver', primary: ['Browse collections', '/collections'], secondary: ['Start a custom order', '/contact?type=Custom+manufacturing'] },
-  { label: 'Loose gemstones', title: 'Colour,', italic: 'cut to order.', copy: 'Source matched pairs, calibrated stones and parcels for your next collection. Specify the cut, size and colour your designs call for.', image: 'stones', caption: 'Loose stones & calibrated cuts', detail: 'Gemstone sourcing', primary: ['Browse gemstones', '/gemstones'], secondary: ['Enquire about a parcel', '/contact?type=Gemstone+parcel'] },
   { label: 'Private-label manufacturing', title: 'Your design,', italic: 'in silver.', copy: 'Bring a sketch or choose a wholesale design. Work through stone selection, sampling and finish with our Jaipur team.', image: 'craft', caption: 'Stone setting at the bench', detail: 'Manufacturing', primary: ['See the process', '/manufacturing'], secondary: ['Discuss your design', '/contact?type=Custom+manufacturing'] }
 ];
 export const collections = [
