@@ -2354,6 +2354,13 @@ function renderRoute() {
   lastRoute = route;
 }
 function bindControls(search, signal) {
+// Opened straight from disk, a folder link would show a file listing, so point it at its index.html.
+if (location.protocol === 'file:') {
+  document.querySelectorAll('a[href^="./"], a[href^="../"]').forEach(a => {
+    a.setAttribute('href', a.getAttribute('href').replace(/^([^?#]*\/)/, '$1index.html'));
+  });
+}
+
 const menu = document.querySelector('.menu');
 const nav = document.getElementById('main-nav');
 function setMenu(open) {

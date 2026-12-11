@@ -9,8 +9,8 @@ export async function makePortableHomepage(root, name, pageNames) {
   const bodies = {};
   const titles = {};
   const rewriteLinks = markup => markup
-    .replace(/href="\.\.?\/index\.html"/g, 'href="#/home"')
-    .replace(/href="\.\.?\/([\w-]+)\/index\.html([^"]*)"/g, 'href="#/$1$2"');
+    .replace(/href="\.\.?\/"/g, 'href="#/home"')
+    .replace(/href="\.\.?\/([\w-]+)\/([^"]*)"/g, 'href="#/$1$2"');
   for (const page of pageNames) {
     const html = page === 'home' ? homepage : await read(page+'/index.html');
     bodies[page] = rewriteLinks(html.match(/<body>([\s\S]*?)<\/body>/)[1])

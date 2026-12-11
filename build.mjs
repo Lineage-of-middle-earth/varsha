@@ -164,7 +164,7 @@ for (const [page, render] of Object.entries(pages)) {
   if (page === 'contact') body = body.replace('<h2>', '<h1>').replace('</h2>', '</h1>');
   const html = `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${routes[page] ?? 'Silver Jewellery & Gemstones'} | Varsha Impex, Jaipur</title><meta name="description" content="${descriptions[page]}"><meta name="theme-color" content="#402631"><link rel="icon" href="${favicon}"><link rel="stylesheet" href="${prefix}site.css"><script defer src="${prefix}site.js"></script><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body>${header(page)}<main id="main">${body}</main>${footer(page !== 'contact')}</body></html>`
     .replaceAll('src="/assets/', 'src="' + prefix + 'assets/')
-    .replace(/href="\/([\w-]*)([^"]*)"/g, (_, name, query) => 'href="' + prefix + (name ? name + '/index.html' : 'index.html') + query + '"');
+    .replace(/href="\/([\w-]*)([^"]*)"/g, (_, name, query) => 'href="' + prefix + (name ? name + '/' : '') + query + '"');
   if (page !== 'home') await mkdir(page, { recursive: true });
   await writeFile(page === 'home' ? 'index.html' : page + '/index.html', html);
 }
