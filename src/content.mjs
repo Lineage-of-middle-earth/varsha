@@ -1,38 +1,180 @@
+// All site copy and data lives here. Page templates in src/pages.mjs read from it.
+// Edit text here, then run `node build.mjs` to regenerate the HTML.
+
 export const contact = {
-  name: 'Varsha Impex', email: 'varshaimpex2@gmail.com', phone: '+91 9828013230',
-  gst: '08AAYPJ9795R1ZZ', address: '158, Vivek Vihar, Opp. Dainik Bhaskar, Jaipur - 302015, Rajasthan, India',
-  whatsapp: 'https://wa.me/919828013230'
+  name: 'Varsha Impex',
+  email: 'varshaimpex2@gmail.com',
+  phone: '+91 9828013230',
+  phoneHref: 'tel:+919828013230',
+  whatsappNumber: '919828013230',
+  whatsapp: 'https://wa.me/919828013230',
+  gst: '08AAYPJ9795R1ZZ',
+  address: '158, Vivek Vihar, Opp. Dainik Bhaskar, Jaipur - 302015, Rajasthan, India',
+  hours: 'Mon – Sat · 10:00 AM – 7:00 PM IST',
+  postalAddress: {
+    streetAddress: '158, Vivek Vihar, Opp. Dainik Bhaskar',
+    addressLocality: 'Jaipur',
+    addressRegion: 'Rajasthan',
+    postalCode: '302015',
+    addressCountry: 'IN'
+  }
 };
+
+// Main navigation: [label, slug]. The home page has the slug 'home'.
+export const mainNav = [
+  ['Collections', 'collections'],
+  ['Manufacturing', 'manufacturing'],
+  ['About', 'about'],
+  ['Contact', 'contact']
+];
+
+// Large photographs in /assets: key → [filename, alt text].
 export const images = {
   silver: ['silver-collection.jpg', 'A collection of silver and vermeil jewellery on pale marble'],
   hero: ['hero-jewellery.jpg', 'Silver rings and pendants set with coloured stones on a slab of dark rock'],
-  stones: ['gemstones-showcase.jpg', 'Loose gemstones arranged by colour and cut'],
   craft: ['craftsmanship-oem.jpg', 'A jeweller setting a green gemstone into a silver mount']
 };
+
+// Home page hero carousel. The first slide supplies the headline and buttons.
 export const slides = [
-  { label: 'Handcrafted in Jaipur, India', title: '925 silver jewellery,', italic: 'built for your brand.', copy: 'Source ready-to-ship or custom-manufactured sterling silver jewellery set with natural gemstones for retail and export.', image: 'hero', caption: 'Gemstone rings & pendants', detail: '925 sterling silver', primary: ['Browse collections', '/collections'], secondary: ['Start a custom order', '/contact?type=Custom+manufacturing'] },
-  { label: 'Private-label manufacturing', title: 'Your design,', italic: 'in silver.', copy: 'Bring a sketch or choose a wholesale design. Work through stone selection, sampling and finish with our Jaipur team.', image: 'craft', caption: 'Stone setting at the bench', detail: 'Manufacturing', primary: ['See the process', '/manufacturing'], secondary: ['Discuss your design', '/contact?type=Custom+manufacturing'] }
-];
-export const collections = [
-  ['Rings','Solitaire, signet & stacking','Stone-set silhouettes, bezel settings and plain silver bands.'],
-  ['Earrings','Studs, hoops & drops','Matched stones, everyday studs and longer drop profiles.'],
-  ['Necklaces','Pendants, chains & layers','Centre-stone pendants and chains for individual or coordinated lines.'],
-  ['Bracelets','Bangles, cuffs & chains','Open cuffs, rigid bangles and linked silver styles.'],
-  ['Vermeil','Gold-finished silver','Discuss gold tone, plating specification and the underlying silver design.'],
-  ['Sets','Coordinated jewellery','Build matching earrings, pendants and rings around a shared stone or motif.']
-];
-export const gemstones = {
-  Precious: ['Emerald','Ruby','Sapphire','Diamond accents'],
-  'Semi-precious': ['Amethyst','Citrine','Garnet','Rainbow moonstone','Labradorite','Tourmaline','Turquoise','Blue topaz','Peridot','Onyx','Lapis lazuli','Rose quartz','Smoky quartz','Chalcedony','Aquamarine','Tanzanite','Opal','Pearl']
-};
-export const steps = [
-  ['Design & CAD','Define dimensions, metal weight, setting and finish from your drawings or a catalogue reference.'],
-  ['Model & casting','Review the model and sampling requirements before moving into silver casting.'],
-  ['Cutting & setting','Match stones to the approved size, cut and colour, then fit them to the mount.'],
-  ['Polish & finish','Specify natural silver, rhodium, gold vermeil, rose gold or an oxidised finish.'],
-  ['Check & dispatch','Agree on inspection criteria, packaging, documentation and shipping arrangements.']
+  {
+    label: 'Handcrafted in Jaipur, India',
+    title: '925 silver jewellery,',
+    italic: 'built for your brand.',
+    copy: 'Source ready-to-ship or custom-manufactured sterling silver jewellery set with natural gemstones for retail and export.',
+    image: 'hero',
+    caption: 'Gemstone rings & pendants',
+    detail: '925 sterling silver',
+    primary: ['Browse collections', '/collections'],
+    secondary: ['Start a custom order', '/contact?type=Custom+manufacturing']
+  },
+  {
+    label: 'Private-label manufacturing',
+    title: 'Your design,',
+    italic: 'in silver.',
+    copy: 'Bring a sketch or choose a wholesale design. Work through stone selection, sampling and finish with our Jaipur team.',
+    image: 'craft',
+    caption: 'Stone setting at the bench',
+    detail: 'Manufacturing',
+    primary: ['See the process', '/manufacturing'],
+    secondary: ['Discuss your design', '/contact?type=Custom+manufacturing']
+  }
 ];
 
+// Strip under the hero: [icon, text].
+export const materials = [
+  ['diamond', '925 sterling silver'],
+  ['diamond', 'Calibrated gemstones'],
+  ['language', 'Domestic & export supply']
+];
+
+// "Crafted your way" cards: [slug of assets/cap-<slug>.webp, title, alt text, caption].
+export const capabilities = [
+  ['cast', 'Cast jewellery', 'A sculptural silver signet ring', 'A single cast form gives a signet its broad face and rounded shoulders.'],
+  ['handmade', 'Handmade', 'Hand-formed silver wire drops', 'Bent wire creates open shapes with subtle differences between pieces.'],
+  ['beaded', 'Beaded', 'A strand of green and pink gemstone beads', 'Bead size, colour and spacing set the rhythm of a strand.'],
+  ['texture', 'Texture', 'Hammered silver disc earrings', 'Hammer marks break up reflections across a silver surface.'],
+  ['tube', 'Tube', 'A pair of rounded tubular hoops', 'Hollow tubing gives a hoop a bold profile with less weight.'],
+  ['vermeil', 'Vermeil jewellery', 'A gold-coloured pendant on a fine chain', 'Gold over sterling silver brings warmth to a pendant or chain.'],
+  ['gold-silver', 'Gold & silver', 'Interlocking gold- and silver-coloured bands', 'Contrasting metals define the two bands of a mixed-metal design.']
+];
+
+// Product categories. `home` is the photo on the home page card, `page` the one on /collections:
+// [filename, alt text, optional CSS class].
+export const collections = [
+  {
+    name: 'Rings', sub: 'Solitaire, signet & stacking',
+    copy: 'Stone-set silhouettes, bezel settings and plain silver bands.',
+    home: ['cap-cast.webp', 'A sculptural silver signet ring'],
+    page: ['cap-cast.webp', 'Polished silver signet ring']
+  },
+  {
+    name: 'Earrings', sub: 'Studs, hoops & drops',
+    copy: 'Matched stones, everyday studs and longer drop profiles.',
+    home: ['cap-handmade.webp', 'Hand-formed silver wire drops'],
+    page: ['cap-handmade.webp', 'Silver wire drop earrings']
+  },
+  {
+    name: 'Necklaces', sub: 'Pendants, chains & layers',
+    copy: 'Centre-stone pendants and chains for individual or coordinated lines.',
+    home: ['cap-beaded.webp', 'A strand of green and pink gemstone beads'],
+    page: ['silver-collection.jpg', 'Silver pendant and chain']
+  },
+  {
+    name: 'Bracelets', sub: 'Bangles, cuffs & chains',
+    copy: 'Open cuffs, rigid bangles and linked silver styles.',
+    home: ['silver-collection.jpg', 'A broad sterling silver cuff', 'zoom-cuff'],
+    page: ['silver-collection.jpg', 'Broad sterling silver cuff']
+  },
+  {
+    name: 'Vermeil', sub: 'Gold-finished silver',
+    copy: 'Discuss gold tone, plating specification and the underlying silver design.',
+    home: ['cap-vermeil.webp', 'A gold-coloured pendant on a fine chain'],
+    page: ['cap-vermeil.webp', 'Gold-toned pendant on a fine chain']
+  },
+  {
+    name: 'Sets', sub: 'Coordinated jewellery',
+    copy: 'Build matching earrings, pendants and rings around a shared stone or motif.',
+    home: ['silver-collection.jpg', 'Ring, earrings, pendant and cuff arranged together'],
+    page: ['silver-collection.jpg', 'Ring, earrings, pendant and cuff arranged together']
+  }
+];
+
+// Options in the enquiry form's "Enquiry type" menu. Links can preselect one with ?type=.
+export const enquiryTypes = ['Catalogue request', '925 silver jewellery', 'Custom manufacturing', 'Sample request'];
+
+// Manufacturing page: the five production stages.
+export const steps = [
+  ['Design & CAD', 'Define dimensions, metal weight, setting and finish from your drawings or a catalogue reference.'],
+  ['Model & casting', 'Review the model and sampling requirements before moving into silver casting.'],
+  ['Cutting & setting', 'Match stones to the approved size, cut and colour, then fit them to the mount.'],
+  ['Polish & finish', 'Specify natural silver, rhodium, gold vermeil, rose gold or an oxidised finish.'],
+  ['Check & dispatch', 'Agree on inspection criteria, packaging, documentation and shipping arrangements.']
+];
+
+// Manufacturing page: finish cards [tag, title, copy].
+export const finishes = [
+  ['01 · Mirror Polish', 'Natural 925 Silver', 'High-lustre hand-buffed sterling silver with nickel-free alloy consistency.'],
+  ['02 · Protective', 'Anti-Tarnish Rhodium', 'Bright cool-white rhodium electroplating built for everyday fine retail lines.'],
+  ['03 · Demi-Fine', '18K / 22K Gold Vermeil', 'Thick micron gold layer bonded over 925 sterling silver with e-coat seal.'],
+  ['04 · Artisanal', 'Oxidized Heritage', 'Hand-antiqued recesses paired with brushed silver highlights for textured lines.']
+];
+
+// Manufacturing page: OEM and ODM cards.
+export const services = [
+  {
+    tag: 'OEM · Custom manufacturing', title: 'Start with', italic: 'a sketch.',
+    copy: 'Share a drawing, 3D CAD file, or reference with your intended metal, stone calibration, and finish.',
+    specs: [
+      ['Input', 'Sketches, moodboards or .STL / .3DM CAD'],
+      ['Exclusivity', 'Client moulds kept confidential under NDA'],
+      ['Branding', '925 purity mark + custom brand stamping']
+    ],
+    cta: ['Discuss a custom design', 'Custom manufacturing']
+  },
+  {
+    tag: 'ODM · Wholesale collections', title: 'Start with', italic: 'a collection.',
+    copy: 'Select an existing wholesale silhouette and tailor stone choices, micron plating, stamping, and packaging.',
+    specs: [
+      ['Input', 'Ready Varsha Impex 925 line sheets'],
+      ['Turnaround', 'Faster sampling with existing silver moulds'],
+      ['Customisation', 'Stone swaps, plating tone & size runs']
+    ],
+    cta: ['Request the catalogue', 'Catalogue request']
+  }
+];
+
+// <meta name="description"> for each page. Policy pages use their lead text.
+export const descriptions = {
+  home: slides[0].copy,
+  collections: 'Wholesale 925 silver rings, earrings, necklaces, bracelets and sets.',
+  manufacturing: 'Custom OEM and ODM sterling silver jewellery manufacturing in Jaipur.',
+  about: 'Meet the Jaipur wholesale jewellery and gemstone supplier.',
+  contact: 'Request a wholesale catalogue, sample or custom manufacturing quote.',
+  policies: 'Corporate policies, RJC alignment, AML/CFT, Human Rights, Grievance Mechanism, Supply Chain Policy and Certifications for Varsha Impex, Jaipur.'
+};
+
+// Legal section navigation: [label, slug]. Every slug except 'policies' has an entry in legalPolicies.
 export const legalNav = [
   ['Policies', 'policies'],
   ['RJC Compliance Policy', 'rjc-compliance-policy'],

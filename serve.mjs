@@ -1,28 +1,46 @@
+// Local preview server: node serve.mjs, then open http://127.0.0.1:4173
+// Serves this folder the way GitHub Pages does: /contact redirects to /contact/, which serves contact/index.html.
 import http from 'node:http';
-import { readFile } from 'node:fs/promises';
-import { extname } from 'node:path';
+import { readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const pages = ['collections','manufacturing','about','contact','policies','rjc-compliance-policy','best-endeavours-for-rjc','aml-cft-policy','grievance-policy','human-rights-policy','supply-chain-policy','certifications'];
-const caps = ['cast','handmade','beaded','texture','tube','vermeil','gold-silver'].map(s => 'assets/cap-'+s+'.webp');
-const allowed = new Set(['index.html','Varsha-Impex-merged.html','site.js','site.css', ...pages.map(p => p+'/index.html'), ...caps,
-  ...['hero-jewellery','silver-collection','gemstones-showcase','craftsmanship-oem'].map(p => 'assets/'+p+'.jpg')]);
-const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.webp':'image/webp'};
-http.createServer(async (req,res) => {
+const root = fileURLToPath(new URL('.', import.meta.url));
+const port = Number(process.env.PORT || 4173);
+const types = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml'
+};
+// Source and tooling files are not part of the site.
+const hidden = /(^|[\\/])(\.|src[\\/]|node_modules[\\/])|\.mjs$|\.md$/;
+
+const isDirectory = path => stat(path).then(s => s.isDirectory(), () => false);
+
+http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  let relative;
   try {
-    let path = decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1);
-    if (!path) path = 'index.html';
-    const page = path.replace(/\/$/,'');
-    if (pages.includes(page)) {
-      if (!path.endsWith('/')) {
-        const search = new URL(req.url,'http://localhost').search;
-        res.writeHead(302,{Location:'/'+page+'/'+search}).end();
-        return;
-      }
-      path = page+'/index.html';
+    relative = normalize(decodeURIComponent(url.pathname)).replace(/^[\\/]+/, '');
+  } catch {
+    return res.writeHead(400).end('Bad request');
+  }
+  let file = join(root, relative);
+  if (!file.startsWith(root) || hidden.test(relative)) return res.writeHead(404).end('Not found');
+
+  if (await isDirectory(file)) {
+    if (!url.pathname.endsWith('/')) {
+      return res.writeHead(301, { Location: url.pathname + '/' + url.search }).end();
     }
-    if (!allowed.has(path)) { res.writeHead(404).end('Page not found'); return; }
-    const data = await readFile(fileURLToPath(new URL(path,import.meta.url)));
-    res.writeHead(200,{'Content-Type':mime[extname(path)],'Cache-Control':'no-cache'}).end(data);
-  } catch { res.writeHead(400).end('Unable to read this page'); }
-}).listen(Number(process.env.PORT || 4173),'127.0.0.1');
+    file = join(file, 'index.html');
+  }
+  try {
+    const data = await readFile(file);
+    res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' }).end(data);
+  } catch {
+    res.writeHead(404).end('Not found');
+  }
+}).listen(port, '127.0.0.1', () => console.log(`Previewing at http://127.0.0.1:${port}`));

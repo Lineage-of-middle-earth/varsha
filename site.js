@@ -1,155 +1,202 @@
-// Opened straight from disk, a folder link would show a file listing, so point it at its index.html.
-if (location.protocol === 'file:') {
-  document.querySelectorAll('a[href^="./"], a[href^="../"]').forEach(a => {
-    a.setAttribute('href', a.getAttribute('href').replace(/^([^?#]*\/)/, '$1index.html'));
-  });
-}
+// Interactions for every page. Each feature checks for its own markup, so one script serves all pages.
+// The single-file edition calls initSite() again on every page change and passes a signal
+// that removes the previous page's listeners and timers.
 
-const menu = document.querySelector('.menu');
-const nav = document.getElementById('main-nav');
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-}
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    menu.focus();
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function initSite({ search = location.search, signal } = {}) {
+  const on = (target, type, handler, options = {}) => target.addEventListener(type, handler, { ...options, signal });
+  const onAbort = cleanup => signal?.addEventListener('abort', cleanup, { once: true });
+
+  fixLinksOnDisk();
+  initMenu();
+  initHeroCarousel();
+  initHeaderShadow();
+  initReveal();
+  initCapabilityScroller();
+  initEnquiryForm();
+  initConnectForm();
+
+  // Opened straight from disk, a folder link would show a file listing, so point it at its index.html.
+  function fixLinksOnDisk() {
+    if (location.protocol !== 'file:') return;
+    document.querySelectorAll('a[href^="./"], a[href^="../"]').forEach(a => {
+      a.setAttribute('href', a.getAttribute('href').replace(/^([^?#]*\/)/, '$1index.html'));
+    });
   }
-});
-matchMedia('(min-width: 781px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-const slides = [...document.querySelectorAll('.hero-slide')];
-let current = 0;
-function showSlide(nextIndex) {
-  current = (nextIndex + slides.length) % slides.length;
-  slides.forEach((slide, index) => { slide.hidden = index !== current; });
-  const output = document.querySelector('.pager output');
-  if (output) output.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-}
-document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
-  showSlide(current + Number(button.dataset.step));
-}));
-if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const heroCarousel = document.querySelector('.hero-carousel');
-  let paused = false;
-  if (heroCarousel) {
-    heroCarousel.addEventListener('mouseenter', () => { paused = true; });
-    heroCarousel.addEventListener('mouseleave', () => { paused = false; });
-    heroCarousel.addEventListener('focusin', () => { paused = true; });
-    heroCarousel.addEventListener('focusout', () => { paused = false; });
-  }
-  const timer = setInterval(() => { if (!paused) showSlide(current + 1); }, 6500);
-  if (typeof signal !== 'undefined') signal.addEventListener('abort', () => clearInterval(timer), { once: true });
-}
-
-// Header scroll shadow
-const headerEl = document.querySelector('header');
-if (headerEl) {
-  const onScroll = () => headerEl.classList.toggle('is-scrolled', window.scrollY > 12);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  if (typeof signal !== 'undefined') signal.addEventListener('abort', () => window.removeEventListener('scroll', onScroll), { once: true });
-}
-
-// Scroll reveal animations
-const revealTargets = document.querySelectorAll('.material-strip, .section-head, .feature, .cap-heading, .cap-track, .inquiry-grid > div, #trade-form, .product-grid article, .stone-list, .two-cols article, .process-intro, .process details, .finish-card, .guide, .policy-aside, .policy-hub-card, .cert-card, .policy-block, .foot-cta');
-if (revealTargets.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('has-motion');
-  revealTargets.forEach((el, idx) => {
-    el.setAttribute('data-reveal', '');
-    if (el.matches('.feature, .product-grid article, .finish-card, .policy-hub-card, .cert-card')) {
-      el.style.setProperty('--reveal-delay', ((idx % 4) * 70) + 'ms');
-    }
-  });
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
+  // Mobile menu: toggles the nav, closes on Escape and when the screen widens.
+  function initMenu() {
+    const button = document.querySelector('.menu');
+    const nav = document.getElementById('main-nav');
+    if (!button || !nav) return;
+    const setOpen = open => {
+      nav.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    on(button, 'click', () => setOpen(!nav.classList.contains('open')));
+    on(document, 'keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        button.focus();
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-  revealTargets.forEach((el) => revealObserver.observe(el));
-  if (typeof signal !== 'undefined') signal.addEventListener('abort', () => revealObserver.disconnect(), { once: true });
-}
-const filters = [...document.querySelectorAll('[data-filter]')];
-filters.forEach(button => button.addEventListener('click', () => {
-  const category = button.dataset.filter;
-  filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  document.querySelectorAll('[data-category]').forEach(item => {
-    item.hidden = category !== 'All' && category !== item.dataset.category;
-    if (!item.hidden) item.classList.add('is-visible');
-  });
-}));
-const form = document.getElementById('trade-form');
-if (form) {
-  const query = new URLSearchParams(location.search);
-  const type = query.get('type');
-  const item = query.get('item');
-  if ([...form.elements.type.options].some(option => option.value === type)) {
-    form.elements.type.value = type;
+    on(matchMedia('(min-width: 781px)'), 'change', event => { if (event.matches) setOpen(false); });
   }
-  if (item) form.elements.brief.value = 'I’m interested in ' + item + '.';
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const fields = new FormData(form);
-    const subject = fields.get('type') + ' — ' + fields.get('company');
-    const labels = {name:'Buyer',company:'Company',email:'Email',phone:'Phone / WhatsApp',location:'Location',type:'Enquiry',volume:'Estimated quantity',brief:'Brief'};
-    const body = [...fields].filter(([,value]) => value.trim()).map(([key,value]) => labels[key] + ': ' + value.trim()).join('\n');
-    const whatsapp = event.submitter?.value === 'whatsapp';
-    const url = whatsapp ? 'https://wa.me/919828013230?text=' + encodeURIComponent(body)
-      : 'mailto:varshaimpex2@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    const retry = document.createElement('a');
-    retry.textContent = whatsapp ? 'Open WhatsApp draft' : 'Open email draft';
-    retry.href = url;
-    if (whatsapp) { retry.target = '_blank'; retry.rel = 'noopener noreferrer'; }
-    document.getElementById('draft-status').replaceChildren('Your draft is ready. ', retry);
-    retry.click();
-  });
-}
 
-const capTrack = document.getElementById('cap-track');
-if (capTrack) {
-  const controls = document.querySelector('.cap-controls');
-  const [previous, next] = controls.querySelectorAll('button');
-  const cards = Array.from(capTrack.children);
-  const positions = () => cards.map(card => card.offsetLeft - cards[0].offsetLeft);
-  function updateRange() {
-    const left = capTrack.scrollLeft;
-    const right = left + capTrack.clientWidth;
-    previous.disabled = left <= 2;
-    next.disabled = right >= capTrack.scrollWidth - 2;
+  // Home hero: previous/next buttons, and auto-advance unless hovered, focused or reduced motion.
+  function initHeroCarousel() {
+    const slides = [...document.querySelectorAll('.hero-slide')];
+    if (slides.length < 2) return;
+    const carousel = document.querySelector('.hero-carousel');
+    const counter = carousel.querySelector('.pager output');
+    let current = 0;
+    let paused = false;
+    const show = index => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      counter.textContent = pad(current + 1) + ' / ' + pad(slides.length);
+    };
+    carousel.querySelectorAll('[data-step]').forEach(button =>
+      on(button, 'click', () => show(current + Number(button.dataset.step))));
+    if (reducedMotion()) return;
+    on(carousel, 'mouseenter', () => { paused = true; });
+    on(carousel, 'mouseleave', () => { paused = false; });
+    on(carousel, 'focusin', () => { paused = true; });
+    on(carousel, 'focusout', () => { paused = false; });
+    const timer = setInterval(() => { if (!paused) show(current + 1); }, 6500);
+    onAbort(() => clearInterval(timer));
   }
-  controls.hidden = false;
-  for (const button of [previous, next]) {
-    button.addEventListener('click', () => {
-      const forward = button === next;
-      const stops = positions();
-      const target = forward ? stops.find(x => x > capTrack.scrollLeft + 2)
-        : stops.reverse().find(x => x < capTrack.scrollLeft - 2);
-      capTrack.scrollTo({left:target ?? (forward ? capTrack.scrollWidth : 0), behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+
+  // Shadow under the sticky header once the page scrolls.
+  function initHeaderShadow() {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    on(window, 'scroll', update, { passive: true });
+    update();
+  }
+
+  // Fade sections in as they scroll into view.
+  function initReveal() {
+    const targets = document.querySelectorAll('.material-strip, .section-head, .cap-heading, .cap-track, .inquiry-grid > div, #trade-form, .product-grid article, .two-cols article, .process-intro, .process details, .finish-card, .guide, .policy-aside, .policy-hub-card, .cert-card, .policy-block, .foot-cta');
+    if (!targets.length || reducedMotion() || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('has-motion');
+    targets.forEach((el, i) => {
+      el.setAttribute('data-reveal', '');
+      if (el.matches('.product-grid article, .finish-card, .policy-hub-card, .cert-card')) {
+        el.style.setProperty('--reveal-delay', (i % 4) * 70 + 'ms');
+      }
+    });
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    targets.forEach(el => observer.observe(el));
+    onAbort(() => observer.disconnect());
+  }
+
+  // "Crafted your way": arrow buttons step card by card through the horizontal list.
+  function initCapabilityScroller() {
+    const track = document.getElementById('cap-track');
+    if (!track) return;
+    const controls = document.querySelector('.cap-controls');
+    const [previous, next] = controls.querySelectorAll('button');
+    const cards = [...track.children];
+    const updateButtons = () => {
+      previous.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    const step = forward => {
+      const stops = cards.map(card => card.offsetLeft - cards[0].offsetLeft);
+      const target = forward
+        ? stops.find(x => x > track.scrollLeft + 2)
+        : stops.reverse().find(x => x < track.scrollLeft - 2);
+      track.scrollTo({
+        left: target ?? (forward ? track.scrollWidth : 0),
+        behavior: reducedMotion() ? 'instant' : 'smooth'
+      });
+    };
+    controls.hidden = false;
+    on(previous, 'click', () => step(false));
+    on(next, 'click', () => step(true));
+    on(track, 'scroll', updateButtons, { passive: true });
+    const resize = new ResizeObserver(updateButtons);
+    resize.observe(track);
+    onAbort(() => resize.disconnect());
+    updateButtons();
+  }
+
+  // Enquiry form: prefilled from ?type= and ?item=, opens an email or WhatsApp draft on submit.
+  function initEnquiryForm() {
+    const form = document.getElementById('trade-form');
+    if (!form) return;
+    const query = new URLSearchParams(search);
+    const type = query.get('type');
+    const item = query.get('item');
+    if ([...form.elements.type.options].some(option => option.value === type)) form.elements.type.value = type;
+    if (item) form.elements.brief.value = 'I’m interested in ' + item + '.';
+
+    const labels = {
+      name: 'Buyer', company: 'Company', email: 'Email', phone: 'Phone / WhatsApp',
+      location: 'Location', type: 'Enquiry', volume: 'Estimated quantity', brief: 'Brief'
+    };
+    on(form, 'submit', event => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const body = [...fields]
+        .filter(([, value]) => value.trim())
+        .map(([key, value]) => labels[key] + ': ' + value.trim())
+        .join('\n');
+      const subject = fields.get('type') + ' — ' + fields.get('company');
+      const viaWhatsApp = event.submitter?.value === 'whatsapp';
+      const url = viaWhatsApp
+        ? whatsappUrl(form.dataset.whatsapp, body)
+        : mailtoUrl(form.dataset.email, subject, body);
+      openDraft(url, document.getElementById('draft-status'), viaWhatsApp);
     });
   }
-  capTrack.addEventListener('scroll', updateRange, {passive:true});
-  const observer = new ResizeObserver(updateRange);
-  observer.observe(capTrack);
-  if (typeof signal !== 'undefined') signal.addEventListener('abort', () => observer.disconnect(), {once:true});
-  updateRange();
+
+  // "Let's connect": a one-field catalogue request by email.
+  function initConnectForm() {
+    const form = document.getElementById('connect-form');
+    if (!form) return;
+    on(form, 'submit', event => {
+      event.preventDefault();
+      const email = new FormData(form).get('email').trim();
+      const url = mailtoUrl(form.dataset.email, 'Catalogue request', 'Please send me your catalogue.\nMy email: ' + email);
+      openDraft(url, document.getElementById('connect-status'), false);
+    });
+  }
 }
 
-const connectForm = document.getElementById('connect-form');
-if (connectForm) {
-  connectForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const email = new FormData(connectForm).get('email').trim();
-    const body = 'Please send me your catalogue.\nMy email: ' + email;
-    const url = 'mailto:varshaimpex2@gmail.com?subject=' + encodeURIComponent('Catalogue request') + '&body=' + encodeURIComponent(body);
-    const retry = document.createElement('a');
-    retry.textContent = 'Open email draft';
-    retry.href = url;
-    document.getElementById('connect-status').replaceChildren('Your draft is ready. ', retry);
-    retry.click();
-  });
+function pad(number) {
+  return String(number).padStart(2, '0');
 }
+
+function mailtoUrl(to, subject, body) {
+  return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+function whatsappUrl(number, text) {
+  return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+}
+
+// Opens the draft, and leaves a link in the status line in case the browser blocked it.
+function openDraft(url, status, newTab) {
+  const retry = document.createElement('a');
+  retry.textContent = newTab ? 'Open WhatsApp draft' : 'Open email draft';
+  retry.href = url;
+  if (newTab) {
+    retry.target = '_blank';
+    retry.rel = 'noopener noreferrer';
+  }
+  status.replaceChildren('Your draft is ready. ', retry);
+  retry.click();
+}
+
+// The single-file edition sets data-portable and runs initSite() itself for each page.
+if (!document.documentElement.hasAttribute('data-portable')) initSite();

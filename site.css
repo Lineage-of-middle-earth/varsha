@@ -111,26 +111,6 @@ p {
     top: 1em
 }
 
-.trade {
-    background: var(--deep);
-    color: #f4e9e9;
-    font-size: 10px;
-    letter-spacing: .12em;
-    text-transform: uppercase
-}
-
-.trade .wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 30px
-}
-
-.trade b {
-    color: #d6ae8b;
-    padding: 0 5px
-}
-
 header {
     background: var(--paper);
     position: sticky;
@@ -238,13 +218,6 @@ nav a[aria-current] {
     background: var(--deep)
 }
 
-.button span,
-.text-link span,
-.header-cta span {
-    font-size: 17px;
-    line-height: 1
-}
-
 .text-link {
     color: var(--wine);
     padding: 3px 0;
@@ -313,13 +286,6 @@ small,
     color: var(--wine)
 }
 
-.eyebrow i {
-    display: inline-block;
-    width: 23px;
-    height: 1px;
-    background: currentColor
-}
-
 h1,
 h2,
 h3 {
@@ -334,8 +300,7 @@ em {
     color: var(--wine)
 }
 
-.hero-copy h1,
-.hero-copy h2 {
+.hero-copy h1 {
     font-size: clamp(52px, 5.45vw, 100px);
     line-height: .99;
     margin: 24px 0 20px
@@ -343,8 +308,7 @@ em {
 
 .hero-copy p,
 .subhero p,
-.inquiry-grid>div>p,
-.workshop p {
+.inquiry-grid>div>p {
     font-size: clamp(15px, 1.18vw, 19px);
     line-height: 1.65;
     max-width: 47ch
@@ -449,12 +413,6 @@ em {
     border: 0
 }
 
-.material-strip b {
-    color: var(--wine);
-    margin-right: 9px;
-    font-size: 16px
-}
-
 .section {
     padding-block: clamp(52px, 5.3vw, 91px)
 }
@@ -473,7 +431,6 @@ h2,
 }
 
 .section-head h2,
-.workshop h2,
 .inquiry h2,
 .inquiry h1 {
     margin-top: 13px
@@ -483,81 +440,16 @@ h2,
     margin-bottom: 3px
 }
 
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(14px, 2vw, 34px)
-}
-
-.feature-img {
-    aspect-ratio: 1.48;
-    overflow: hidden;
-    background: var(--panel)
-}
-
-.feature-img img {
-    transition: transform .45s
-}
-
-.feature:hover img {
-    transform: scale(1.035)
-}
-
-.feature-label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 15px
-}
-
-.feature-label>.feature-arrow {
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center
-}
-
-.feature-label h3,
 .product-grid h3,
 .guide h3 {
     font-size: clamp(28px, 2.5vw, 43px)
 }
 
-.feature-label p {
-    font-size: 13px;
-    margin-top: 6px
-}
-
-.workshop {
-    background: var(--deep);
-    color: var(--paper)
-}
-
-.workshop-grid,
 .subgrid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(30px, 7vw, 110px);
     align-items: center
-}
-
-.workshop figure {
-    aspect-ratio: 1.5;
-    margin: 40px 0
-}
-
-.workshop .eyebrow,
-.workshop em,
-.workshop .text-link {
-    color: #e7c6c8
-}
-
-.workshop p {
-    margin: 18px 0;
-    color: #eee4e5
 }
 
 .subhero,
@@ -578,35 +470,10 @@ h2,
     margin: 18px 0
 }
 
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 27px 0
-}
-
-.filters button {
-    border: 1px solid var(--line);
-    border-radius: 30px;
-    font-size: 13px;
-    padding: 8px 17px
-}
-
-.filters button[aria-pressed=true] {
-    background: var(--wine);
-    color: white;
-    border-color: var(--wine)
-}
-
-.product-grid,
-.stone-list {
+.product-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px
-}
-
-.stone-list[data-category="Precious"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
 }
 
 .product-grid {
@@ -654,19 +521,6 @@ h2,
 
 .product-grid a {
     margin-top: auto
-}
-
-.stone {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-    padding: 12px 0;
-    font: 24px var(--serif)
-}
-
-.stone:hover {
-    color: var(--wine)
 }
 
 .guide {
@@ -1061,8 +915,7 @@ footer {
         padding-block: 40px
     }
 
-    .hero-copy h1,
-    .hero-copy h2 {
+    .hero-copy h1 {
         font-size: clamp(48px, 6vw, 60px)
     }
 
@@ -1132,8 +985,7 @@ footer {
         padding: 32px 0 28px
     }
 
-    .hero-copy h1,
-    .hero-copy h2 {
+    .hero-copy h1 {
         font-size: clamp(44px, 9vw, 68px);
         margin: 16px 0
     }
@@ -1173,27 +1025,13 @@ footer {
         border: 0
     }
 
-    .product-grid,
-    .stone-list {
+    .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr))
     }
 
-    .workshop-grid,
     .subgrid,
     .inquiry-grid {
         gap: 28px
-    }
-
-    .feature-label h3 {
-        font-size: 26px
-    }
-
-    .feature-label>.feature-arrow {
-        display: none
-    }
-
-    .workshop h2 {
-        font-size: 39px
     }
 
     .subhero h1 {
@@ -1214,9 +1052,6 @@ footer {
 }
 
 @media(max-width:560px) {
-    .trade {
-        font-size: 8px
-    }
 
     .head {
         gap: 8px
@@ -1245,24 +1080,10 @@ footer {
         font-size: 11px
     }
 
-    .feature-grid,
     .subgrid,
-    .workshop-grid,
     .two-cols,
     .product-grid {
         grid-template-columns: 1fr
-    }
-
-    .feature-grid {
-        gap: 25px
-    }
-
-    .feature-img {
-        aspect-ratio: 1.7
-    }
-
-    .feature-label>.feature-arrow {
-        display: grid
     }
 
     .section-head {
@@ -1271,14 +1092,6 @@ footer {
 
     .section-head>a {
         margin-top: 13px
-    }
-
-    .workshop-grid {
-        padding-block: 28px 38px
-    }
-
-    .workshop figure {
-        margin: 0
     }
 
     .subgrid {
@@ -1305,10 +1118,6 @@ footer {
 
     .footgrid>div {
         overflow-wrap: anywhere
-    }
-
-    .stone {
-        font-size: 21px
     }
 
     .fields {
@@ -1338,10 +1147,6 @@ footer {
 
     .guide {
         padding-left: 16px
-    }
-
-    .trade .wrap {
-        min-height: 25px
     }
 
     .process details p {
@@ -1497,11 +1302,6 @@ footer {
 .header-cta .material-icon {
     width: 17px;
     height: 17px;
-}
-
-.trade .material-icon {
-    margin: 0 4px;
-    color: #d6ae8b;
 }
 
 .material-strip .material-icon {
@@ -1684,10 +1484,8 @@ nav a,
 .header-cta,
 .button,
 .text-link,
-.filters button,
 .pager button,
 .cap-controls button,
-.stone,
 .policy-nav a,
 .footgrid a {
     transition: color 0.24s var(--ease), background-color 0.24s var(--ease), border-color 0.24s var(--ease), transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
@@ -1700,7 +1498,6 @@ nav a,
 .button:hover .material-icon,
 .text-link:hover .material-icon,
 .header-cta:hover .material-icon,
-.stone:hover .material-icon,
 .policy-nav a:hover .material-icon {
     transform: translate(3px, -2px);
 }
@@ -1729,15 +1526,6 @@ nav a,
 .policy-hub-card,
 .cert-card {
     transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.32s var(--ease);
-}
-
-.feature-img {
-    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-}
-
-.feature:hover .feature-img {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 34px rgba(42, 39, 37, 0.14);
 }
 
 .product-grid article:hover {
@@ -1783,19 +1571,7 @@ nav a,
     transform: scale(1.04);
 }
 
-.feature-label>.feature-arrow {
-    transition: background-color 0.24s var(--ease), border-color 0.24s var(--ease), color 0.24s var(--ease), transform 0.24s var(--ease);
-}
-
-.feature:hover .feature-label>.feature-arrow {
-    background: var(--wine);
-    border-color: var(--wine);
-    color: #ffffff;
-    transform: translate(2px, -2px);
-}
-
-.product-grid article:not([hidden]),
-.stone-list:not([hidden]) {
+.product-grid article:not([hidden]) {
     animation: panelFade 0.35s var(--ease) both;
 }
 
@@ -1854,8 +1630,7 @@ nav a,
 @media(max-width:600px) {
 
     .cert-grid,
-    .policy-hub-grid,
-    .stone-list[data-category="Precious"] {
+    .policy-hub-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -1900,7 +1675,8 @@ main {
     flex-direction: column;
 }
 
-/* The last section grows to fill spare height, so its background runs straight into the footer */
+/* The last section grows to fill spare height,
+so its background runs straight into the footer */
 main > :last-child {
     flex: 1 0 auto;
 }
@@ -1909,65 +1685,12 @@ footer {
     margin-top: auto;
 }
 
-
-/* Explore section: lead card is larger, copy is more specific */
+/* Explore section: lead card is larger,
+copy is more specific */
 .section-sub {
     max-width: 46ch;
     margin-top: 12px;
     color: var(--muted, #6b625d)
-}
-
-.feature-grid {
-    grid-template-columns: 1.3fr 1fr;
-    align-items: stretch
-}
-
-.feature {
-    display: flex;
-    flex-direction: column
-}
-
-.feature-img {
-    aspect-ratio: auto;
-    flex: none;
-    height: clamp(300px, 28vw, 420px);
-    position: relative
-}
-
-.feature-img img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover
-}
-
-.feature-label {
-    align-items: flex-start
-}
-
-.feature-label h3 {
-    font-size: clamp(26px, 2.2vw, 36px)
-}
-
-.feature-cta {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--wine);
-    border-bottom: 1px solid currentColor
-}
-
-@media (max-width: 900px) {
-    .feature-grid {
-        grid-template-columns: 1fr
-    }
-
-    .feature-img {
-        aspect-ratio: 1.7;
-        height: auto
-    }
 }
 
 /* Hero sub text: two lines on desktop */
@@ -1977,7 +1700,6 @@ footer {
         max-width: 66ch
     }
 }
-
 
 /* Homepage collections */
 .coll-grid {
@@ -2051,38 +1773,6 @@ footer {
     transform: scale(2.1);
     transform-origin: 80% 84%
 }
-
-.coll-grid-stones {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: clamp(20px, 2.6vw, 40px)
-}
-
-.coll-grid-stones .coll-img {
-    aspect-ratio: 2.1
-}
-
-.coll-img img.zoom-precious,
-.coll-card:hover .coll-img img.zoom-precious {
-    transform: scale(1.7);
-    transform-origin: 18% 12%
-}
-
-.coll-img img.zoom-semi,
-.coll-card:hover .coll-img img.zoom-semi {
-    transform: scale(1.7);
-    transform-origin: 72% 88%
-}
-
-@media (max-width: 520px) {
-    .coll-grid-stones {
-        grid-template-columns: 1fr
-    }
-
-    .coll-grid-stones .coll-img {
-        aspect-ratio: 1.6
-    }
-}
-
 
 /* Global supply network */
 .connect-grid {
