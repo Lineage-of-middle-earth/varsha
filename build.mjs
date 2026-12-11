@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
+import { worldMap } from './worldmap.mjs';
 import { contact as c, images, slides, collections, gemstones, steps, legalNav, legalPolicies } from './catalogue.mjs';
 
 const nav = [['Collections', 'collections'], ['Manufacturing', 'manufacturing'], ['About', 'about'], ['Contact', 'contact']];
@@ -96,8 +97,19 @@ function homeCollections() {
     return `<a class="coll-card" href="/collections"><div class="coll-img"><img class="${cls}" src="/assets/${filename}" alt="${alt}" loading="lazy" decoding="async"></div><div class="coll-info"><div><h3>${key}</h3><p>${sub}</p></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`;
   }).join('')}</div></section>`;
 }
+function connect() {
+  const m = worldMap;
+  const curve = ([x, y]) => `M${m.india[0]} ${m.india[1]} Q${((m.india[0] + x) / 2).toFixed(1)} ${(Math.min(m.india[1], y) - Math.abs(m.india[0] - x) * 0.22).toFixed(1)} ${x} ${y}`;
+  const pts = [
+    ['USA', m.us, 'middle', 0, 34],
+    ['United Kingdom', m.uk, 'end', -6, -22],
+    ['Europe', m.europe, 'middle', 2, 38]
+  ];
+  const svg = `<svg class="net-map" viewBox="0 0 ${m.W} ${m.H}" role="img" aria-label="World map showing supply routes from Jaipur, India to the USA, the United Kingdom and Europe"><path class="net-land" d="${m.land}"/>${pts.map(([, p]) => `<path class="net-route" d="${curve(p)}"/>`).join('')}${pts.map(([label, [x, y], anchor, dx, dy]) => `<circle class="net-ring" cx="${x}" cy="${y}" r="13"/><circle class="net-dot" cx="${x}" cy="${y}" r="6"/><text class="net-label" x="${x + dx}" y="${y + dy}" text-anchor="${anchor}">${label}</text>`).join('')}<circle class="net-hub-ring" cx="${m.india[0]}" cy="${m.india[1]}" r="20"/><circle class="net-hub" cx="${m.india[0]}" cy="${m.india[1]}" r="9"/><text class="net-label net-label-hub" x="${m.india[0]}" y="${m.india[1] + 38}" text-anchor="middle">Jaipur, India</text></svg>`;
+  return `<section class="wrap section" id="connect"><div class="connect-grid"><figure class="net-card"><figcaption class="net-title">Our <em>global</em> supply network</figcaption>${svg}<div class="net-note"><small>Clientele</small><p>USA, UK, Europe</p></div></figure><div class="connect-copy"><h2>Let’s <em>connect.</em></h2><p>We supply wholesale buyers and brands in the USA, UK and Europe from our Jaipur workshop. Leave your email and we will send our catalogue and get in touch.</p><form class="connect-form" id="connect-form"><label for="connect-email">Enter email address</label><div class="connect-row"><input id="connect-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="button" type="submit">Submit ${arrow}</button></div><p class="connect-status" id="connect-status" role="status"></p></form></div></div></section>`;
+}
 function home() {
-  return hero() + materials() + capabilities() + homeCollections() + sourcing() + enquiry(true);
+  return hero() + materials() + capabilities() + homeCollections() + sourcing() + connect() + enquiry(true);
 }
 const collectionPhotos = {
   Rings: ['cap-cast.webp', 'Polished silver signet ring'],

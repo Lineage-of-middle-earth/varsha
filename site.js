@@ -131,3 +131,18 @@ if (capTrack) {
   if (typeof signal !== 'undefined') signal.addEventListener('abort', () => observer.disconnect(), {once:true});
   updateRange();
 }
+
+const connectForm = document.getElementById('connect-form');
+if (connectForm) {
+  connectForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const email = new FormData(connectForm).get('email').trim();
+    const body = 'Please send me your catalogue.\nMy email: ' + email;
+    const url = 'mailto:varshaimpex2@gmail.com?subject=' + encodeURIComponent('Catalogue request') + '&body=' + encodeURIComponent(body);
+    const retry = document.createElement('a');
+    retry.textContent = 'Open email draft';
+    retry.href = url;
+    document.getElementById('connect-status').replaceChildren('Your draft is ready. ', retry);
+    retry.click();
+  });
+}
