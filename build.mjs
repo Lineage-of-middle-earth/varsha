@@ -83,6 +83,20 @@ function capabilities() {
       <div class="cap-controls" hidden><button type="button" data-shift="-1" aria-label="Previous capabilities" aria-controls="cap-track">${icon('chevron_left')}</button><button type="button" data-shift="1" aria-label="Next capabilities" aria-controls="cap-track">${icon('chevron_right')}</button></div>
     </div></section>`;
 }
+const homeCollectionPhotos = {
+  Rings: ['cap-cast.webp', 'A sculptural silver signet ring'],
+  Earrings: ['cap-handmade.webp', 'Hand-formed silver wire drops'],
+  Necklaces: ['cap-beaded.webp', 'A strand of green and pink gemstone beads'],
+  Bracelets: ['silver-collection.jpg', 'A broad sterling silver cuff', 'zoom-cuff'],
+  Vermeil: ['cap-vermeil.webp', 'A gold-coloured pendant on a fine chain'],
+  Sets: ['silver-collection.jpg', 'Ring, earrings, pendant and cuff arranged together']
+};
+function homeCollections() {
+  return `<section class="wrap section" id="collections-preview"><div class="section-head"><div><h2>Our <em>collections.</em></h2><p class="section-sub">Six 925 sterling silver categories to build your next line from.</p></div>${link('View all collections', '/collections', 'button')}</div><div class="coll-grid">${collections.map(([key, sub]) => {
+    const [filename, alt, cls = ''] = homeCollectionPhotos[key];
+    return `<a class="coll-card" href="/collections"><div class="coll-img"><img class="${cls}" src="/assets/${filename}" alt="${alt}" loading="lazy" decoding="async"></div><div class="coll-info"><div><h3>${key}</h3><p>${sub}</p></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`;
+  }).join('')}</div></section>`;
+}
 function connect() {
   const m = worldMap;
   const curve = ([x, y]) => `M${m.india[0]} ${m.india[1]} Q${((m.india[0] + x) / 2).toFixed(1)} ${(Math.min(m.india[1], y) - Math.abs(m.india[0] - x) * 0.22).toFixed(1)} ${x} ${y}`;
@@ -95,7 +109,7 @@ function connect() {
   return `<section class="wrap section" id="connect"><div class="connect-grid"><figure class="net-card"><figcaption class="net-title">Our <em>global</em> supply network</figcaption>${svg}<div class="net-note"><small>Clientele</small><p>USA, UK, Europe</p></div></figure><div class="connect-copy"><h2>Let’s <em>connect.</em></h2><p>We supply wholesale buyers and brands in the USA, UK and Europe from our Jaipur workshop. Leave your email and we will send our catalogue and get in touch.</p><form class="connect-form" id="connect-form"><label for="connect-email">Enter email address</label><div class="connect-row"><input id="connect-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="button" type="submit">Submit ${arrow}</button></div><p class="connect-status" id="connect-status" role="status"></p></form></div></div></section>`;
 }
 function home() {
-  return hero() + materials() + capabilities() + sourcing() + connect() + enquiry(true);
+  return hero() + materials() + capabilities() + homeCollections() + sourcing() + connect() + enquiry(true);
 }
 const collectionPhotos = {
   Rings: ['cap-cast.webp', 'Polished silver signet ring'],
