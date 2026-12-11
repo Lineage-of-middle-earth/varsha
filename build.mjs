@@ -46,12 +46,12 @@ function hero() {
   return `<section class="hero" aria-label="Featured sourcing options"><div class="wrap hero-frame hero-grid"><div class="hero-copy"><h1>${lead.title}<br><em>${lead.italic}</em></h1><p>${lead.copy}</p><div class="actions">${link(...lead.primary, 'button')}${link(...lead.secondary)}</div></div><div class="hero-carousel" aria-label="Showcased products">${slides.map((s, i) => `<figure class="hero-image hero-slide" ${i ? 'hidden' : ''}>${photo(s.image, i === 0)}<figcaption><span>${s.caption}</span><small>${s.detail}</small></figcaption></figure>`).join('')}<div class="pager" aria-label="Featured slides"><button data-step="-1" aria-label="Previous feature">${icon('chevron_left')}</button><output aria-live="polite">01 / 03</output><button data-step="1" aria-label="Next feature">${icon('chevron_right')}</button></div></div></div></section>`;
 }
 const features = [
-  ['silver', 'Silver jewellery', 'Rings, earrings, necklaces & more', '/collections'],
-  ['stones', 'Loose gemstones', 'Precious & semi-precious stones', '/gemstones'],
-  ['craft', 'Private label', 'Custom designs & wholesale lines', '/manufacturing']
+  ['silver', 'Silver jewellery', 'Rings, earrings, pendants, cuffs and sets in 925 sterling silver.', 'View collections', '/collections'],
+  ['stones', 'Loose gemstones', 'Precious and semi-precious stones, calibrated and matched.', 'View gemstones', '/gemstones'],
+  ['craft', 'Made for your brand', 'Bring a sketch or pick a design. We make it in our workshop.', 'Start a brief', '/manufacturing']
 ];
 function sourcing() {
-  return `<section class="wrap section"><div class="section-head"><div><h2>Explore the <em>range.</em></h2></div>${link('Request a catalogue', request('Catalogue request'))}</div><div class="feature-grid">${features.map(([key, title, desc, url]) => `<a class="feature" href="${url}"><div class="feature-img">${photo(key, true)}</div><div class="feature-label"><div><h3>${title}</h3><p>${desc}</p></div><span aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
+  return `<section class="wrap section"><div class="section-head"><div><h2>Silver, stone <em>&amp; made to order.</em></h2><p class="section-sub">Three ways to source from our Jaipur workshop: ready collections, loose stones, or a line made for your brand.</p></div>${link('Request a catalogue', request('Catalogue request'), 'button')}</div><div class="feature-grid">${features.map(([key, title, desc, cta, url]) => `<a class="feature" href="${url}"><div class="feature-img">${photo(key, true)}</div><div class="feature-label"><div><h3>${title}</h3><p>${desc}</p><span class="feature-cta">${cta}</span></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
 }
 function materials() {
   return `<div class="material-strip"><div class="wrap">${['925 sterling silver', 'Calibrated gemstones', 'Custom OEM & ODM', 'Domestic & export supply'].map((t, i) => `<span>${icon(['diamond', 'diamond', 'build', 'language'][i])}${t}</span>`).join('')}</div></div>`;
