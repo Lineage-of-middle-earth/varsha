@@ -83,8 +83,22 @@ function capabilities() {
       <div class="cap-controls" hidden><button type="button" data-shift="-1" aria-label="Previous capabilities" aria-controls="cap-track">${icon('chevron_left')}</button><button type="button" data-shift="1" aria-label="Next capabilities" aria-controls="cap-track">${icon('chevron_right')}</button></div>
     </div></section>`;
 }
+const homeCollectionPhotos = {
+  Rings: ['cap-cast.webp', 'A sculptural silver signet ring'],
+  Earrings: ['cap-handmade.webp', 'Hand-formed silver wire drops'],
+  Necklaces: ['cap-beaded.webp', 'A strand of green and pink gemstone beads'],
+  Bracelets: ['silver-collection.jpg', 'A broad sterling silver cuff', 'zoom-cuff'],
+  Vermeil: ['cap-vermeil.webp', 'A gold-coloured pendant on a fine chain'],
+  Sets: ['silver-collection.jpg', 'Ring, earrings, pendant and cuff arranged together']
+};
+function homeCollections() {
+  return `<section class="wrap section" id="collections-preview"><div class="section-head"><div><h2>Our <em>collections.</em></h2><p class="section-sub">Six 925 sterling silver categories, plus loose precious and semi-precious stones.</p></div>${link('View all collections', '/collections', 'button')}</div><div class="coll-grid">${collections.map(([key, sub]) => {
+    const [filename, alt, cls = ''] = homeCollectionPhotos[key];
+    return `<a class="coll-card" href="/collections"><div class="coll-img"><img class="${cls}" src="/assets/${filename}" alt="${alt}" loading="lazy" decoding="async"></div><div class="coll-info"><div><h3>${key}</h3><p>${sub}</p></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`;
+  }).join('')}</div><div class="coll-grid coll-grid-stones">${[['Precious stones', 'Precious', 'zoom-precious'], ['Semi-precious stones', 'Semi-precious', 'zoom-semi']].map(([title, key, cls]) => `<a class="coll-card" href="/gemstones"><div class="coll-img"><img class="${cls}" src="/assets/gemstones-showcase.jpg" alt="${key} loose gemstones on a slate tray" loading="lazy" decoding="async"></div><div class="coll-info"><div><h3>${title}</h3><p>${gemstones[key].slice(0, 4).join(', ')} and more</p></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
+}
 function home() {
-  return hero() + materials() + capabilities() + sourcing() + enquiry(true);
+  return hero() + materials() + capabilities() + homeCollections() + sourcing() + enquiry(true);
 }
 const collectionPhotos = {
   Rings: ['cap-cast.webp', 'Polished silver signet ring'],
