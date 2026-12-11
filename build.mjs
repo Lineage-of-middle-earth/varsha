@@ -51,7 +51,7 @@ const features = [
   ['craft', 'Private label', 'Custom designs & wholesale lines', '/manufacturing']
 ];
 function sourcing() {
-  return `<section class="wrap section"><div class="section-head"><div><div class="eyebrow"><i></i>Trade catalogue</div><h2>Explore the <em>range.</em></h2></div>${link('Request a catalogue', request('Catalogue request'))}</div><div class="feature-grid">${features.map(([key, title, desc, url]) => `<a class="feature" href="${url}"><div class="feature-img">${photo(key, true)}</div><div class="feature-label"><div><h3>${title}</h3><p>${desc}</p></div><span aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
+  return `<section class="wrap section"><div class="section-head"><div><h2>Explore the <em>range.</em></h2></div>${link('Request a catalogue', request('Catalogue request'))}</div><div class="feature-grid">${features.map(([key, title, desc, url]) => `<a class="feature" href="${url}"><div class="feature-img">${photo(key, true)}</div><div class="feature-label"><div><h3>${title}</h3><p>${desc}</p></div><span aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
 }
 function materials() {
   return `<div class="material-strip"><div class="wrap">${['925 sterling silver', 'Calibrated gemstones', 'Custom OEM & ODM', 'Domestic & export supply'].map((t, i) => `<span>${icon(['diamond', 'diamond', 'build', 'language'][i])}${t}</span>`).join('')}</div></div>`;
