@@ -1886,3 +1886,18 @@ nav a,
     --thumb-scale: 1.9;
     transform-origin: 88% 81%;
 }
+/* Sticky footer: keep the footer at the bottom of the viewport on short pages */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    margin-top: auto;
+}
