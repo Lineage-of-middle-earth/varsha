@@ -33,7 +33,7 @@ const email = `<a href="mailto:${c.email}">${c.email}</a>`;
 const phone = `<a href="tel:+919828013230">${c.phone}</a>`;
 
 function header(page) {
-  return `<a class="skip" href="#main">Skip to content</a><div class="trade"><div class="wrap"><span>Wholesale & private label</span><span>Jaipur, Rajasthan ${icon('place')} India</span></div></div>
+  return `<a class="skip" href="#main">Skip to content</a>
   <header><div class="wrap head">${brand}<nav id="main-nav" aria-label="Main navigation">${nav.map(([label, key]) => `<a href="/${key}" ${key === page ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
   ${link('Request catalogue', request('Catalogue request'), 'header-cta')}<button class="menu" aria-controls="main-nav" aria-expanded="false">Menu ${icon('menu')}</button></div></header>`;
 }
