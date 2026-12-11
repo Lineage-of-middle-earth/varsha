@@ -1969,3 +1969,11 @@ footer {
         height: auto
     }
 }
+
+/* Hero sub text: two lines on desktop */
+@media (min-width: 901px) {
+    .hero-copy p {
+        font-size: clamp(14px, 1.1vw, 17px);
+        max-width: 66ch
+    }
+}
