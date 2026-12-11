@@ -84,7 +84,7 @@ function capabilities() {
     </div></section>`;
 }
 function home() {
-  return hero() + capabilities() + sourcing() + enquiry(true);
+  return hero() + materials() + capabilities() + sourcing() + enquiry(true);
 }
 const collectionPhotos = {
   Rings: ['cap-cast.webp', 'Polished silver signet ring'],
