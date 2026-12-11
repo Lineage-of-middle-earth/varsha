@@ -54,7 +54,7 @@ function sourcing() {
   return `<section class="wrap section"><div class="section-head"><div><h2>Silver, stone <em>&amp; made to order.</em></h2><p class="section-sub">Three ways to source from our Jaipur workshop: ready collections, loose stones, or a line made for your brand.</p></div>${link('Request a catalogue', request('Catalogue request'), 'button')}</div><div class="feature-grid">${features.map(([key, title, desc, cta, url]) => `<a class="feature" href="${url}"><div class="feature-img">${photo(key, true)}</div><div class="feature-label"><div><h3>${title}</h3><p>${desc}</p><span class="feature-cta">${cta}</span></div><span class="feature-arrow" aria-hidden="true">${arrow}</span></div></a>`).join('')}</div></section>`;
 }
 function materials() {
-  return `<div class="material-strip"><div class="wrap">${['925 sterling silver', 'Calibrated gemstones', 'Custom OEM & ODM', 'Domestic & export supply'].map((t, i) => `<span>${icon(['diamond', 'diamond', 'build', 'language'][i])}${t}</span>`).join('')}</div></div>`;
+  return `<div class="material-strip"><div class="wrap">${['925 sterling silver', 'Calibrated gemstones', 'Domestic & export supply'].map((t, i) => `<span>${icon(['diamond', 'diamond', 'language'][i])}${t}</span>`).join('')}</div></div>`;
 }
 function subHero(label, title, italic, copy, img) {
   return `<section class="subhero"><div class="wrap subgrid"><div>${label ? `<div class="eyebrow">${label}</div>` : ''}<h1>${title} <em>${italic}</em></h1><p>${copy}</p></div><figure>${photo(img, true)}</figure></div></section>`;
