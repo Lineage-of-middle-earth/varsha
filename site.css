@@ -1896,6 +1896,13 @@ body {
 
 main {
     flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* The last section grows to fill spare height, so its background runs straight into the footer */
+main > :last-child {
+    flex: 1 0 auto;
 }
 
 footer {
