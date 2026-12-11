@@ -43,7 +43,7 @@ function footer(showCta = true) {
 }
 function hero() {
   const lead = slides[0];
-  return `<section class="hero" aria-label="Featured sourcing options"><div class="wrap hero-frame hero-grid"><div class="hero-copy"><div class="eyebrow"><i></i>${lead.label}</div><h1>${lead.title}<br><em>${lead.italic}</em></h1><p>${lead.copy}</p><div class="actions">${link(...lead.primary, 'button')}${link(...lead.secondary)}</div></div><div class="hero-carousel" aria-label="Showcased products">${slides.map((s, i) => `<figure class="hero-image hero-slide" ${i ? 'hidden' : ''}>${photo(s.image, i === 0)}<figcaption><span>${s.caption}</span><small>${s.detail}</small></figcaption></figure>`).join('')}<div class="pager" aria-label="Featured slides"><button data-step="-1" aria-label="Previous feature">${icon('chevron_left')}</button><output aria-live="polite">01 / 03</output><button data-step="1" aria-label="Next feature">${icon('chevron_right')}</button></div></div></div></section>`;
+  return `<section class="hero" aria-label="Featured sourcing options"><div class="wrap hero-frame hero-grid"><div class="hero-copy"><h1>${lead.title}<br><em>${lead.italic}</em></h1><p>${lead.copy}</p><div class="actions">${link(...lead.primary, 'button')}${link(...lead.secondary)}</div></div><div class="hero-carousel" aria-label="Showcased products">${slides.map((s, i) => `<figure class="hero-image hero-slide" ${i ? 'hidden' : ''}>${photo(s.image, i === 0)}<figcaption><span>${s.caption}</span><small>${s.detail}</small></figcaption></figure>`).join('')}<div class="pager" aria-label="Featured slides"><button data-step="-1" aria-label="Previous feature">${icon('chevron_left')}</button><output aria-live="polite">01 / 03</output><button data-step="1" aria-label="Next feature">${icon('chevron_right')}</button></div></div></div></section>`;
 }
 const features = [
   ['silver', 'Silver jewellery', 'Rings, earrings, necklaces & more', '/collections'],
@@ -57,11 +57,11 @@ function materials() {
   return `<div class="material-strip"><div class="wrap">${['925 sterling silver', 'Calibrated gemstones', 'Custom OEM & ODM', 'Domestic & export supply'].map((t, i) => `<span>${icon(['diamond', 'diamond', 'build', 'language'][i])}${t}</span>`).join('')}</div></div>`;
 }
 function subHero(label, title, italic, copy, img) {
-  return `<section class="subhero"><div class="wrap subgrid"><div><div class="eyebrow">${label}</div><h1>${title} <em>${italic}</em></h1><p>${copy}</p></div><figure>${photo(img, true)}</figure></div></section>`;
+  return `<section class="subhero"><div class="wrap subgrid"><div>${label ? `<div class="eyebrow">${label}</div>` : ''}<h1>${title} <em>${italic}</em></h1><p>${copy}</p></div><figure>${photo(img, true)}</figure></div></section>`;
 }
 const types = ['Catalogue request', '925 silver jewellery', 'Precious stones', 'Semi-precious stones', 'Gemstone parcel', 'Custom manufacturing', 'Sample request'];
 function enquiry(accent = false) {
-  return `<section class="inquiry" id="enquiry"><div class="wrap inquiry-grid"><div><div class="eyebrow">${accent ? '<i></i>' : ''}Wholesale enquiries</div><h2>Tell us what<br>you’re <em>sourcing.</em></h2><p>Share your brief for a catalogue, sample or quotation.</p><div class="contact-list">${email}${phone}<a href="${c.whatsapp}">Chat on WhatsApp ${arrow}</a></div><address>${c.address}</address><small>GSTIN · ${c.gst}</small></div>
+  return `<section class="inquiry" id="enquiry"><div class="wrap inquiry-grid"><div><h2>Tell us what<br>you’re <em>sourcing.</em></h2><p>Share your brief for a catalogue, sample or quotation.</p><div class="contact-list">${email}${phone}<a href="${c.whatsapp}">Chat on WhatsApp ${arrow}</a></div><address>${c.address}</address><small>GSTIN · ${c.gst}</small></div>
   <form id="trade-form"><div class="fields"><label>Your name<input name="name" autocomplete="name" required></label><label>Company or brand<input name="company" autocomplete="organization" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Phone / WhatsApp<input type="tel" name="phone" autocomplete="tel"></label><label>City & country<input name="location" placeholder="e.g. Jaipur, India"></label><label>Enquiry type<select name="type">${types.map(t => `<option>${t}</option>`).join('')}</select></label><label class="wide">Estimated quantity<input name="volume" placeholder="e.g. 50 pieces per design"></label><label class="wide">Your brief<textarea name="brief" rows="3" placeholder="Product, stone, size, finish or target date"></textarea></label></div><p class="form-note">Open a draft, review the details and send it from your chosen app.</p><div class="actions"><button class="button" type="submit" value="email">Draft email ${right}</button><button class="text-link" type="submit" value="whatsapp">Use WhatsApp ${arrow}</button></div><p role="status" id="draft-status"></p></form></div></section>`;
 }
 function capabilities() {
@@ -95,7 +95,7 @@ const collectionPhotos = {
   Sets: ['silver-collection.jpg', 'Ring, earrings, pendant and cuff arranged together']
 };
 function collectionPage() {
-  return subHero('Wholesale collections', 'The silver', 'collections.', 'Explore 925 sterling silver categories. Choose a line to discuss stones, settings, finishes and sampling.', 'silver') + `<section class="wrap section"><h2>Browse by <em>category.</em></h2><div class="product-grid">${collections.map(([key, sub, desc]) => {
+  return subHero('', 'The silver', 'collections.', 'Explore 925 sterling silver categories. Choose a line to discuss stones, settings, finishes and sampling.', 'silver') + `<section class="wrap section"><h2>Browse by <em>category.</em></h2><div class="product-grid">${collections.map(([key, sub, desc]) => {
     const [filename, alt] = collectionPhotos[key];
     return `<article data-category="${key}"><div class="cat-head"><div class="product-photo"><img src="/assets/${filename}" alt="${alt}" loading="lazy" decoding="async"></div><div><small>925 sterling silver</small><h3>${key}</h3></div></div><strong>${sub}</strong><p>${desc}</p>${link('Enquire about ' + key.toLowerCase(), request('925 silver jewellery', key))}</article>`;
   }).join('')}</div></section>`;
