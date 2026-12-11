@@ -76,7 +76,7 @@ function capabilities() {
   ];
   return `<section class="capabilities" id="capabilities" aria-labelledby="cap-title">
     <div class="wrap section">
-      <div class="cap-heading"><h2 id="cap-title">Capabilities</h2><p>Explore seven ways to shape and finish a piece. Use these examples to brief us on your next collection.</p></div>
+      <div class="cap-heading"><h2 id="cap-title">Crafted your way</h2><p>Explore seven ways to shape and finish a piece. Use these examples to brief us on your next collection.</p></div>
       <ol class="cap-track" id="cap-track" tabindex="0" aria-label="Jewellery capabilities">
         ${cards.map(([slug, title, alt, copy], index) => `<li><img src="/assets/cap-${slug}.webp" alt="${esc(alt)}" loading="lazy" width="440" height="440"><div class="cap-caption"><small>${String(index + 1).padStart(2, '0')}</small><h3>${esc(title)}</h3><p>${esc(copy)}</p></div></li>`).join('')}
       </ol>
