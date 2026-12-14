@@ -1,7 +1,7 @@
 // One render function per page. build.mjs writes each to <slug>/index.html.
 import {
   contact as c, images, slides, materials, capabilities, collections,
-  steps, finishes, services, descriptions, mainNav, legalNav, legalPolicies
+  steps, finishes, services, story, visit, descriptions, mainNav, legalNav, legalPolicies
 } from './content.mjs';
 import { esc, list, pad, icon, link, enquiryLink, photo } from './html.mjs';
 import { subHero, enquiry, legalSidebar } from './sections.mjs';
@@ -169,20 +169,26 @@ function manufacturingPage() {
 /* ---------- About ---------- */
 
 function aboutPage() {
-  return subHero({ title: 'Rooted in', italic: 'Jaipur.', copy: 'A B2B manufacturer, wholesaler and export supplier of 925 sterling silver jewellery set with natural gemstones.', image: 'craft' })
+  return subHero({ label: 'About Varsha Impex', title: 'Rooted in', italic: 'Jaipur.', copy: 'A B2B manufacturer, wholesaler and export supplier working with 925 sterling silver and coloured gemstones.', image: 'craft' })
     + `
-<section class="wrap section two-cols">
-  <article>
-    <h2>Crafted in <em>silver.</em></h2>
-    <p>Jaipur’s traditions of stone setting and silversmithing come together in every piece. We work with jewellery brands, boutiques and wholesalers on ready-to-ship collections and custom manufacturing.</p>
-    ${link('See manufacturing', '/manufacturing')}
-  </article>
-  <article>
-    <h2>Visit <em>Jaipur.</em></h2>
-    <address>${esc(c.address)}</address>
-    <p>GSTIN · ${c.gst}</p>
-    ${link('Contact the team', '/contact')}
-  </article>
+<section class="wrap section story">
+  <div class="story-copy">
+    <div class="eyebrow eyebrow-rule">Our story</div>
+    <h2>A family trade, <em>since 1998.</em></h2>
+    ${list(story.paragraphs, text => `<p>${esc(text)}</p>`)}
+    <ul class="story-facts">${list(story.facts, ([title, caption]) => `<li><strong>${esc(title)}</strong><span>${esc(caption)}</span></li>`)}</ul>
+  </div>
+  <figure class="story-photo">${photo(images.founder)}</figure>
+</section>
+<section class="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <div class="eyebrow eyebrow-rule">Meet us in person</div>
+      <h2>Visit our Jaipur office <em>by appointment.</em></h2>
+      <p>${esc(visit.copy)}</p>
+    </div>
+    <div class="actions">${link('Book a visit', '/contact', 'button')}<a class="text-link" href="${c.whatsapp}">WhatsApp ${arrow}</a></div>
+  </div>
 </section>`;
 }
 

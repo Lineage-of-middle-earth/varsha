@@ -32,7 +32,8 @@ export const mainNav = [
 export const images = {
   silver: ['silver-collection.jpg', 'A collection of silver and vermeil jewellery on pale marble'],
   hero: ['hero-jewellery.jpg', 'Silver rings and pendants set with coloured stones on a slab of dark rock'],
-  craft: ['craftsmanship-oem.jpg', 'A jeweller setting a green gemstone into a silver mount']
+  craft: ['craftsmanship-oem.jpg', 'A jeweller setting a green gemstone into a silver mount'],
+  founder: ['alok-bardar.webp', 'Alok Bardar, founder of Varsha Impex, seated on a carved gilt chair']
 };
 
 // Home page hero carousel. The first slide supplies the headline and buttons.
@@ -78,6 +79,25 @@ export const capabilities = [
   ['vermeil', 'Vermeil jewellery', 'A gold-coloured pendant on a fine chain', 'Gold over sterling silver brings warmth to a pendant or chain.'],
   ['gold-silver', 'Gold & silver', 'Interlocking gold- and silver-coloured bands', 'Contrasting metals define the two bands of a mixed-metal design.']
 ];
+
+// About page: the family story and the visit banner under it.
+export const story = {
+  paragraphs: [
+    'Varsha Impex was founded in Jaipur in 1998 by Alok Bardar.',
+    'Gemstones were part of the family long before that. Alok’s grandfather was a gem cutter, and that grounding in stones still shapes how we choose, cut and set them today.',
+    'Every buyer deals directly with the family, from the first sample to the final shipment.'
+  ],
+  // [headline, caption]
+  facts: [
+    ['1998', 'Founded in Jaipur by Alok Bardar'],
+    ['Gem cutting', 'Where the family began in the trade'],
+    ['925 silver', 'Made in our own Jaipur workshop']
+  ]
+};
+
+export const visit = {
+  copy: 'Meet the family, see work at the bench and handle samples before you order. Get in touch and we will arrange a time that suits you.'
+};
 
 // Product categories. `home` is the photo on the home page card, `page` the one on /collections:
 // [filename, alt text, optional CSS class].
