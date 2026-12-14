@@ -173,7 +173,7 @@ function aboutPage() {
     + `
 <section class="wrap section story">
   <div class="story-copy">
-    <div class="eyebrow eyebrow-rule">Our story</div>
+    <div class="eyebrow">Our story</div>
     <h2>A family trade, <em>since 1998.</em></h2>
     ${list(story.paragraphs, text => `<p>${esc(text)}</p>`)}
     <ul class="story-facts">${list(story.facts, ([title, caption]) => `<li><strong>${esc(title)}</strong><span>${esc(caption)}</span></li>`)}</ul>
